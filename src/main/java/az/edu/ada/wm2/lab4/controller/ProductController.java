@@ -48,19 +48,16 @@ public class ProductController {
         }
     }
 
-    // PUT /api/products/{id} -> 200 OK or 404 NOT FOUND
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable UUID id,
                                                  @RequestBody Product product) {
         try {
-            product.setId(id); // ensure path id is used
-            Product updated = productService.updateProduct(product);
+            Product updated = productService.updateProduct(id, product);
             return ResponseEntity.ok(updated);
         } catch (RuntimeException ex) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
-
     // DELETE /api/products/{id} -> 204 NO_CONTENT or 404 NOT FOUND
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable UUID id) {

@@ -15,7 +15,7 @@ public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
 
-    // Constructor injection (recommended)
+    // constructor injection
     public ProductServiceImpl(ProductRepository productRepository) {
         this.productRepository = productRepository;
     }
@@ -41,11 +41,11 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Product updateProduct(Product product) {
-        UUID id = product.getId();
+    public Product updateProduct(UUID id, Product product) {
         if (id == null || !productRepository.existsById(id)) {
             throw new RuntimeException("Product not found with id: " + id);
         }
+        product.setId(id);
         return productRepository.save(product);
     }
 
